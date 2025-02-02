@@ -73,11 +73,16 @@ If you need to query using a predicate, see the "Querying data" section near the
 
 This is useful when the data stored may be null. If so, this method checks if the file for the data actually exists.
 
-## Querying data
+## Iterating over data
 
-You should be using `getData` to get data with a known identifier, but if you don't know the identifier, you can use `query` instead. This is not recommended, as it's more computationally expensive because it iterates through, decompresses, and parses each file on disk. If you want to use it anyway, pick a method from below that is needed for your use case:
+You should be using `getData` to get data with a known identifier, but if you don't know the identifier, you can use `query` or `forEach` instead. This is not recommended, as it's more computationally expensive because it iterates through, decompresses, and parses each file on disk. If you want to use it anyway, pick a method from below that is needed for your use case:
 
 * Query for identifiers using a data predicate: `List<I> ids = dataStorage.query(t -> { ... });`
 * Query for data using a data predicate: `List<T> data = dataStorage.queryForData(t -> { ... });`
 * Query for identifiers using an identifier predicate: `List<I> ids = dataStorage.queryIdentifiers(i -> { ... });`
 * Query for data using an identifier predicate: `List<T> data = dataStorage.queryIdentifiers(i -> { ... });`
+* Loop over all existing data: `dataStorage.forEach(t -> { ... });`
+* Loop over all existing identifiers: `dataStorage.forEachIdentifier(i -> { ... });`
+* Loop over all existing data with their identifiers: `dataStorage.forEachBoth((t, i) -> { ... });
+
+Note: `forEach` and variations currently only exist on the `more-computing-stuff` branch.
