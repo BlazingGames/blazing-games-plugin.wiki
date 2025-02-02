@@ -83,6 +83,6 @@ You should be using `getData` to get data with a known identifier, but if you do
 * Query for data using an identifier predicate: `List<T> data = dataStorage.queryIdentifiers(i -> { ... });`
 * Loop over all existing data: `dataStorage.forEach(t -> { ... });`
 * Loop over all existing identifiers: `dataStorage.forEachIdentifier(i -> { ... });`
-* Loop over all existing data with their identifiers: `dataStorage.forEachBoth((t, i) -> { ... });
+* Loop over all existing data with their identifiers: `dataStorage.forEachBoth((t, i) -> { ... });`
 
 Note: `forEach` and variations currently only exist on the `more-computing-stuff` branch.
